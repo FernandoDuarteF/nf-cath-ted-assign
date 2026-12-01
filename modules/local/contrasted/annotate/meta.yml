@@ -34,6 +34,9 @@ input:
         type: file
         description: Domain PDB files listed in md5_file (used for Foldseek 3Di)
         pattern: "*.pdb"
+  - prostt5:
+      type: directory
+      description: "ProstT5 model folder (Rostlab/ProstT5 from Hugging Face: config, weights and tokenizer files), loaded without network access"
   - model_path:
       type: file
       description: ContrasTED projection head (aa3di_s20_seed40_head.pt), sha256 in registry.json
@@ -62,7 +65,7 @@ output:
       - contrasted:
           type: string
           description: The name of the tool
-      - git -C /opt/contrasted rev-parse --short HEAD:
+      - git -c safe.directory=/opt/contrasted -C /opt/contrasted rev-parse --short HEAD:
           type: eval
           description: The git commit of the contrasTED checkout in the container
 topics:
@@ -73,7 +76,7 @@ topics:
       - contrasted:
           type: string
           description: The name of the tool
-      - git -C /opt/contrasted rev-parse --short HEAD:
+      - git -c safe.directory=/opt/contrasted -C /opt/contrasted rev-parse --short HEAD:
           type: eval
           description: The git commit of the contrasTED checkout in the container
 authors:

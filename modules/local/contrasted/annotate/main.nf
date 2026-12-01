@@ -6,12 +6,14 @@ process CONTRASTED_ANNOTATE {
 
     input:
     tuple val(meta), path(md5_file), path(pdbs)  // md5 table (column 1 file name, column 4 sequence) and the chunk's domain PDBs
+    path prostt5                                 // ProstT5 model folder (Rostlab/ProstT5 from Hugging Face), loaded locally
     path model_path                              // ContrasTED projection head, aa3di_s20_seed40_head.pt (sha256 in registry.json)
     path index                                   // CATH S95 reference index, cath_s95_index.pt (sha256 in registry.json)
 
     output:
     tuple val(meta), path("annotations/${prefix}_annotations.tsv"), emit: annotations
-    tuple val("${task.process}"), val('contrasted'), eval("git -C /opt/contrasted rev-parse --short HEAD"), emit: versions_contrasted, topic: versions
+    // safe.directory: the task runs as the host user, but the checkout in the image is owned by root
+    tuple val("${task.process}"), val('contrasted'), eval("git -c safe.directory=/opt/contrasted -C /opt/contrasted rev-parse --short HEAD"), emit: versions_contrasted, topic: versions
 
     when:
     task.ext.when == null || task.ext.when
@@ -19,6 +21,9 @@ process CONTRASTED_ANNOTATE {
     script:
     prefix = task.ext.prefix ?: "${meta.id}"
     """
+    # Keep any Hugging Face cache writes in the work directory
+    export HF_HOME=\$PWD/.hf_home
+
     # FASTA from the md5 table: column 1 is the domain file name, column 4 the sequence
     awk -F '\\t' 'NR > 1 {
         pdb = \$1
@@ -30,7 +35,9 @@ process CONTRASTED_ANNOTATE {
     # ProstT5 amino-acid embeddings (1024-d)
     contrasted-embed \\
         input=${prefix}.fasta \\
-        output_dir=${prefix}_aa
+        output_dir=${prefix}_aa \\
+        model_name=\$PWD/${prostt5} \\
+        local_files_only=true
 
     # 3Di from the PDBs with Foldseek (on PATH in the container), concatenated to AA∥3Di (2048-d)
     mkdir -p ${prefix}_pdbs
@@ -38,13 +45,14 @@ process CONTRASTED_ANNOTATE {
     contrasted-build-concat-store \\
         --aa-store ${prefix}_aa \\
         --pdb-dir ${prefix}_pdbs \\
-        --output-dir ${prefix}_aa3di
+        --output-dir ${prefix}_aa3di \\
+        --model-name \$PWD/${prostt5}
 
     contrasted-annotate \\
         input=${prefix}.fasta \\
         embedding_dir=${prefix}_aa3di \\
-        model_path=${model_path} \\
-        index=${index} \\
+        model_path=\$PWD/${model_path} \\
+        index=\$PWD/${index} \\
         output_dir=annotations
     """
 
