@@ -43,7 +43,7 @@ process TED_CONSENSUS {
     def prefix = task.ext.prefix ?: "${meta.id}"
     """
     echo $args
-    
+
     mkdir output
     touch output/consensus_sorted.tsv
     touch output/consensus.tsv.changed.txt

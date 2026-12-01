@@ -63,7 +63,7 @@ process TED_UNIDOC {
     def prefix = task.ext.prefix ?: "${meta.id}"
     """
     echo $args
-    
+
     mkdir output
     touch output/chopping_unidoc_sorted.txt
     touch output/chopping_unidoc.log

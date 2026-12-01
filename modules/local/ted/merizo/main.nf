@@ -63,7 +63,7 @@ process TED_MERIZO {
     def prefix = task.ext.prefix ?: "${meta.id}"
     """
     echo $args
-    
+
     mkdir output
     touch output/chopping_merizo_sorted.txt
     touch output/chopping_merizo.log
