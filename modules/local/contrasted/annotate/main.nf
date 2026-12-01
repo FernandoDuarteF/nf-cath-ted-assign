@@ -2,7 +2,7 @@ process CONTRASTED_ANNOTATE {
     tag "${meta.id}"
     label 'process_single'
 
-    container "CONTAINER_PLACEHOLDER"
+    container "quay.io/ecoflowucl/contrasted:1.0.0-7b05148"
 
     input:
     tuple val(meta), path(md5_file), path(pdbs)  // md5 table (column 1 file name, column 4 sequence) and the chunk's domain PDBs
