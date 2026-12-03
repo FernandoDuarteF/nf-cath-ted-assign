@@ -45,7 +45,7 @@ process COLLECTRESULTSFINAL {
     def prefix = task.ext.prefix ?: "${meta.id}"
     """
     echo $args
-    
+
     touch ${prefix}_final_results.tsv
     """
 }
