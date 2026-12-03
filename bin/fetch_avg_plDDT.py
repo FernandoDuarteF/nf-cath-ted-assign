@@ -2,8 +2,6 @@
 
 import os
 import argparse
-import shutil
-import tarfile
 
 def count_plddt_scores(file_path):
     plddts = []
