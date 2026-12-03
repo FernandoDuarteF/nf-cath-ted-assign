@@ -166,7 +166,7 @@ workflow PREPARE_INPUT {
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
         MERIZO WEIGHTS for TED MERIZO
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    */    
+    */
 
     channel.value(
         (0..2).collect { i -> file("${merizo_weights}/weights_part_${i}.pt", checkIfExists: true) }

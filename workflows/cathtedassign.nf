@@ -62,7 +62,7 @@ workflow CATHTEDASSIGN {
     //
     // SUBWORKFLOW TED_SEGMENTATION: Segment structures into domains using TED
     //
-    
+
 
     TED_SEGMENTATION (
         PREPARE_INPUT.out.structures,

@@ -8,7 +8,7 @@ workflow TED_SEGMENTATION {
     take:
     ch_structures // channel: [ val(meta), path(ids), path(zip) ]
     ch_weights    // channel: [ path(pt), path(pt), path(pt) ]
-    
+
     main:
 
     //

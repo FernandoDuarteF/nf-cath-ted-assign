@@ -2,7 +2,7 @@
 
 import argparse
 
-# This file is a part of TED: The Encyclopedia of Domains. If you utilize or reference any content from this file, 
+# This file is a part of TED: The Encyclopedia of Domains. If you utilize or reference any content from this file,
 # please cite the following paper:
 
 # Lau et al., 2024. Exploring structural diversity across the protein universe with The Encyclopedia of Domains.
@@ -16,7 +16,7 @@ def main():
     parser.add_argument("--offset_resi", type=int, default=0, help="Add this value to the chopping residue ids")
     args = parser.parse_args()
 
-    processed_data = {}  
+    processed_data = {}
     processed_domains = {}
 
     with open(args.input_file, 'r') as f:
@@ -31,7 +31,7 @@ def main():
                 target, md5, nres, ndom, chopping, score, _time = line.split()
             else:
                 raise RuntimeError(f"unexpected columns (got {len(cols)} columns, expected 6 or 7)")
-            
+
             if target == 'chain_id':
                 continue
 
@@ -47,12 +47,12 @@ def main():
                         rng = dd.split('-')
                         if len(rng) == 2:
                             start, end = rng
-                            
-                            # Mainly for Chainsaw: 
+
+                            # Mainly for Chainsaw:
                             if args.offset_resi != 0:
                                 start = str(int(start) + args.offset_resi)
                                 end = str(int(end) + args.offset_resi)
-                                
+
                             seg_nres = int(end) - int(start) + 1
 
                             if seg_nres >= args.min_fragment_size:
@@ -61,11 +61,11 @@ def main():
 
                     if dom_nres >= args.min_dom_size:
                         new_nres += dom_nres
-                        
+
                         new_chopping.append('_'.join(new_dd_chopping))
-                        
+
                         new_domain_id = f"{target}_{nd:02}"
-                        
+
                         processed_domains[new_domain_id] = {
                             'md5': md5,
                             'nres': dom_nres,
