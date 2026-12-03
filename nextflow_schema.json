@@ -221,6 +221,11 @@
                     "type": "string",
                     "default": "https://github.com/NSEdmunds/domain-annotation-pipeline-assets/releases/download/foldseek-assets-v4.4.0-s95/CathDomainList.S95.v4.4.0",
                     "description": "Domain ID to CATH superfimality ID mapping table."
+                },
+                "merizo_weights": {
+                    "type": "string",
+                    "default": "https://github.com/psipred/Merizo/raw/v1.0.0/weights",
+                    "description": "Folder or base URL containing the Merizo weights (weights_part_0.pt to weights_part_2.pt)."
                 }
             },
             "required": ["foldseek_db", "foldseek_lookup"]
