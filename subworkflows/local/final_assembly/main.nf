@@ -174,4 +174,9 @@ workflow FINAL_ASSEMBLY {
         ch_foldseek_collected
     )
 
+    emit:
+    transformed_consensus = TRANSFORMCONSENSUS.out.tsv     // channel: [ val(meta), path(tsv) ], consensus with md5 and STRIDE counts
+    domain_assignments    = COLLECTRESULTS.out.summary     // channel: [ val(meta), path(tsv) ], combined chainsaw/merizo/unidoc choppings
+    final_results         = COLLECTRESULTSFINAL.out.tsv    // channel: [ val(meta), path(tsv) ], final per-domain results table
+
 }

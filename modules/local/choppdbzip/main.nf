@@ -57,9 +57,6 @@ process CHOPPDBZIP {
     """
     echo $args
 
-    mkdir -p ${prefix}
-    touch ${prefix}/stub_01.pdb
-    tar -czf ${prefix}_chopped_pdbs.tar.gz -C ${prefix} .
-    rm -rf ${prefix}
+    echo '' | gzip > ${prefix}_chopped_pdbs.tar.gz
     """
 }

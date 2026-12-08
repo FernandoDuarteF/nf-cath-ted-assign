@@ -1,0 +1,59 @@
+{
+    "predicted_set1 - foldseek alignment - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "predicted_set1",
+                            "batch": 0
+                        },
+                        "predicted_set1_0_foldseek_parsed_results.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "FOLDSEEK_PROCESSRESULTS",
+                        "python",
+                        "3.13.16"
+                    ]
+                ],
+                "2": [
+                    [
+                        "FOLDSEEK_PROCESSRESULTS",
+                        "click",
+                        "8.5.0"
+                    ]
+                ],
+                "summary": [
+                    [
+                        {
+                            "id": "predicted_set1",
+                            "batch": 0
+                        },
+                        "predicted_set1_0_foldseek_parsed_results.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_click": [
+                    [
+                        "FOLDSEEK_PROCESSRESULTS",
+                        "click",
+                        "8.5.0"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "FOLDSEEK_PROCESSRESULTS",
+                        "python",
+                        "3.13.16"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T18:17:31.255554",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}
