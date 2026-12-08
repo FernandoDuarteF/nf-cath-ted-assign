@@ -25,7 +25,7 @@ process RESTOREPDBNUMBERING {
     mkdir -p restored_chopped_pdbs resmaps
 
     tar -xzf ${pdb_tar} -C restored_chopped_pdbs
-    unzip -q ${resmaps} -d resmaps
+    python -m zipfile -e ${resmaps} resmaps/
 
     restore_pdb_numbering.py \\
         --pdb_dir restored_chopped_pdbs \\
