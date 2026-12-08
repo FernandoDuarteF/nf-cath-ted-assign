@@ -25,7 +25,7 @@ workflow FINAL_ASSEMBLY {
         .map { _meta, consensus -> consensus }
         .collectFile(
             name: 'collected_consensus.tsv',
-            sort: 'hash', // So it caches
+            sort: { f -> f.name }, // This should keep caching and should make snapshot stable across platforms
             storeDir: "${params.outdir}/consensus"
         )
         .map { file -> tuple( [id:'all'], file ) }
@@ -35,7 +35,7 @@ workflow FINAL_ASSEMBLY {
         .map { _meta, md5 -> md5}
         .collectFile(
             name: 'collected_md5.tsv',
-            sort: 'hash',
+            sort: { f -> f.name },
             skip: 1,
             keepHeader: true,
             storeDir: "${params.outdir}/md5"
@@ -48,7 +48,7 @@ workflow FINAL_ASSEMBLY {
         .collectFile(
             name: 'collected_stride.tsv',
             skip: 1,
-            sort: 'hash',
+            sort: { f -> f.name },
             keepHeader: true,
             storeDir: "${params.outdir}/stride"
         )
@@ -69,7 +69,7 @@ workflow FINAL_ASSEMBLY {
         .map { _meta, chainsaw -> chainsaw }
         .collectFile(
             name: 'collected_chainsaw.tsv',
-            sort: 'hash',
+            sort: { f -> f.name },
             storeDir: "${params.outdir}/chainsaw"
         )
         .map { file -> tuple( [id:'all'], file ) }
@@ -79,7 +79,7 @@ workflow FINAL_ASSEMBLY {
         .map { _meta, merizo -> merizo }
         .collectFile(
             name: 'collected_merizo.tsv',
-            sort: 'hash',
+            sort: { f -> f.name },
             storeDir: "${params.outdir}/merizo"
         )
         .map { file -> tuple( [id:'all'], file ) }
@@ -89,7 +89,7 @@ workflow FINAL_ASSEMBLY {
         .map { _meta, unidoc -> unidoc }
         .collectFile(
             name: 'collected_unidoc.tsv',
-            sort: 'hash',
+            sort: { f -> f.name },
             storeDir: "${params.outdir}/unidoc"
         )
         .map { file -> tuple( [id:'all'], file ) }
@@ -109,7 +109,7 @@ workflow FINAL_ASSEMBLY {
         .map { _meta, globularity -> globularity }
         .collectFile(
             name: 'collected_globularity.tsv',
-            sort: 'hash',
+            sort: { f -> f.name },
             skip: 1,
             keepHeader: true,
             storeDir: "${params.outdir}/globularity"
@@ -122,7 +122,7 @@ workflow FINAL_ASSEMBLY {
         .map { _meta, plddt -> plddt }
         .collectFile(
             name: 'collected_plddt_with_md5.tsv',
-            sort: 'hash',
+            sort: { f -> f.name },
             storeDir: "${params.outdir}/plddt"
         )
         .map { file -> tuple( [id:'all'], file ) }
@@ -132,7 +132,7 @@ workflow FINAL_ASSEMBLY {
         .map { _meta, domain_quality -> domain_quality }
         .collectFile(
             name: 'collected_domain_quality.csv',
-            sort: 'hash',
+            sort: { f -> f.name },
             skip: 1,
             keepHeader: true,
             storeDir: "${params.outdir}/domain_quality"
@@ -144,7 +144,7 @@ workflow FINAL_ASSEMBLY {
         .map { _meta, uniprot -> uniprot }
         .collectFile(
             name: 'collected_uniprot.tsv',
-            sort: 'hash',
+            sort: { f -> f.name },
             skip: 1,
             keepHeader: true,
             storeDir: "${params.outdir}/uniprot"
@@ -156,7 +156,7 @@ workflow FINAL_ASSEMBLY {
         .map { _meta, foldseek -> foldseek }
         .collectFile(
             name: 'collected_foldseek.tsv',
-            sort: 'hash',
+            sort: { f -> f.name },
             skip: 1,
             keepHeader: true,
             storeDir: "${params.outdir}/foldseek"
