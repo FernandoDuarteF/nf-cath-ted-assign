@@ -11,7 +11,7 @@ process RESTOREPDBNUMBERING {
     tuple val(meta), path(resmaps), path(pdb_tar)
 
     output:
-    tuple val(meta), path("*_restored_chopped_pdbs.tar.gz"), emit: restored_chopped_pdbs
+    tuple val(meta), path("*_restored_chopped_pdbs.tar.gz"), emit: restored_chopped_pdbs_numbering
     tuple val("${task.process}"), val('python'), eval("python --version | sed 's/Python //'"), topic: versions, emit: versions_python
     tuple val("${task.process}"), val('gemmi'), eval("python -c 'import gemmi; print(gemmi.__version__)'"), topic: versions, emit: versions_gemmi
 

@@ -74,7 +74,8 @@ workflow CATHTEDASSIGN {
     //
     POST_TED_PROCESSING (
         TED_SEGMENTATION.out.consensus,
-        PREPARE_INPUT.out.structures
+        PREPARE_INPUT.out.structures,
+        PREPARE_INPUT.out.resmaps
     )
 
     //
