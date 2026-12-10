@@ -33,7 +33,7 @@ process RESTOREFINALRESULTS {
     def prefix = task.ext.prefix ?: "${meta.id}"
     """
     echo $args
-    
+
     touch ${prefix}.restored_final_results.tsv
     """
 }

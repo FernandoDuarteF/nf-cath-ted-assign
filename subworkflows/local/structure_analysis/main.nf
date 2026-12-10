@@ -42,7 +42,7 @@ workflow STRUCTURE_ANALYSIS {
             experimental: meta.structure_type == 'experimental'
             predicted: meta.structure_type == 'predicted'
         }
-        .set { ch_pdbs }    
+        .set { ch_pdbs }
 
     // For PDB MD5s:
     ch_chopped_pdbs_md5

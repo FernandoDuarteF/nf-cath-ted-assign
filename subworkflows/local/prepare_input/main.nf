@@ -129,7 +129,7 @@ workflow PREPARE_INPUT {
 
     // Zips that segmentation chunks read from, keyed by sample ID and file name: [ val(id), val(zip_name), val(src_chunk_id), path(zip) ]
     def ch_zips_by_name = ch_to_filter
-        .map { meta, _ids, zip -> 
+        .map { meta, _ids, zip ->
             [ meta.id, zip.name, meta.structure_type == 'experimental' ? meta.chunk_id : null, zip ] // Keep chunk_id for experimental structures for downstream merging. For predicted structures, chunk_id is null is, otherwise it messes with the .unique() call.
         }
         .unique()
@@ -154,7 +154,7 @@ workflow PREPARE_INPUT {
         .map { _id, _zip_name, meta, ids, src_chunk_id, zip ->
             [ meta + [ src_chunk_id: src_chunk_id ], ids, zip ] // src_chunk_id is null for predicted structures, and the chunk index for experimental structures, which is used for downstream merging.
         }
-        
+
     /*
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
         TAXONOMY for FINAL_ASSEMBLY
