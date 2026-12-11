@@ -28,7 +28,7 @@ workflow FINAL_ASSEMBLY {
         .collectFile(
             name: 'collected_consensus.tsv',
             sort: { f -> f.name }, // This should keep caching and should make snapshot stable across platforms
-            storeDir: "${params.outdir}/consensus"
+            storeDir: "${params.outdir}/ted/consensus"
         )
         .map { file -> tuple( [id:'all'], file ) }
         .set { ch_consensus_collected }
@@ -52,7 +52,7 @@ workflow FINAL_ASSEMBLY {
             skip: 1,
             sort: { f -> f.name },
             keepHeader: true,
-            storeDir: "${params.outdir}/stride"
+            storeDir: "${params.outdir}/structure_analysis/stride"
         )
         .map { file -> tuple( [id:'all'], file ) }
         .set { ch_stride_collected }
@@ -72,7 +72,7 @@ workflow FINAL_ASSEMBLY {
         .collectFile(
             name: 'collected_chainsaw.tsv',
             sort: { f -> f.name },
-            storeDir: "${params.outdir}/chainsaw"
+            storeDir: "${params.outdir}/ted/chainsaw"
         )
         .map { file -> tuple( [id:'all'], file ) }
         .set { ch_chainsaw_collected }
@@ -82,7 +82,7 @@ workflow FINAL_ASSEMBLY {
         .collectFile(
             name: 'collected_merizo.tsv',
             sort: { f -> f.name },
-            storeDir: "${params.outdir}/merizo"
+            storeDir: "${params.outdir}/ted/merizo"
         )
         .map { file -> tuple( [id:'all'], file ) }
         .set { ch_merizo_collected }
@@ -92,7 +92,7 @@ workflow FINAL_ASSEMBLY {
         .collectFile(
             name: 'collected_unidoc.tsv',
             sort: { f -> f.name },
-            storeDir: "${params.outdir}/unidoc"
+            storeDir: "${params.outdir}/ted/unidoc"
         )
         .map { file -> tuple( [id:'all'], file ) }
         .set { ch_unidoc_collected }
@@ -114,7 +114,7 @@ workflow FINAL_ASSEMBLY {
             sort: { f -> f.name },
             skip: 1,
             keepHeader: true,
-            storeDir: "${params.outdir}/globularity"
+            storeDir: "${params.outdir}/structure_analysis/globularity"
         )
         .map { file -> tuple( [id:'all'], file ) }
         .set { ch_globularity_collected }
@@ -125,7 +125,7 @@ workflow FINAL_ASSEMBLY {
         .collectFile(
             name: 'collected_plddt_with_md5.tsv',
             sort: { f -> f.name },
-            storeDir: "${params.outdir}/plddt"
+            storeDir: "${params.outdir}/structure_analysis/plddt"
         )
         .map { file -> tuple( [id:'all'], file ) }
         .set { ch_plddt_collected }
@@ -137,7 +137,7 @@ workflow FINAL_ASSEMBLY {
             sort: { f -> f.name },
             skip: 1,
             keepHeader: true,
-            storeDir: "${params.outdir}/domain_quality"
+            storeDir: "${params.outdir}/structure_analysis/domain_quality"
         )
         .map { file -> tuple( [id:'all'], file ) }
         .set { ch_domain_quality_collected }
@@ -188,8 +188,6 @@ workflow FINAL_ASSEMBLY {
     //
     // MODULE: Restore final results to original PDB numbering for experimental structures
     //
-    COLLECTRESULTSFINAL.out.tsv.view()
-    ch_resmaps_collected.view()
 
     RESTOREFINALRESULTS (
         COLLECTRESULTSFINAL.out.tsv.combine( ch_resmaps_collected )
