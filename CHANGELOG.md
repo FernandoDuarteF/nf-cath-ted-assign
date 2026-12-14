@@ -16,6 +16,7 @@ Initial release of nf-core/cathtedassign, created with the [nf-core](https://nf-
 - [#44](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/44) - Experimental structures through the whole pipeline: `RESTOREPDBNUMBERING` restores the original chain ID and residue numbering in the chopped domain PDBs (`chopped_pdbs_restored/`), `RESTOREFINALRESULTS` writes `all.restored_final_results.tsv` with the `chopping` column in the original numbering, and `NO_PLDDT` (nf-core `gawk`) sets pLDDT to `100.0000` for experimental domains
 - [#40](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/40) - Run contrasTED on the chopped domains (`CONTRASTED` subworkflow), skipped by default (`--skip_contrasted`); `--contrasted_head`, `--contrasted_index` and `--prostt5_model`
 - [#47](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/47) - `--contrasted_head` and `--contrasted_index` default to the contrasTED release `model-assets-v1`
+- [#48](https://github.com/UCLOrengoGroup/nf-cath-ted-assign/pull/48) - contrasTED columns in the final results (`contrasted_annotation`, `contrasted_distance`)
 
 ### `Fixed`
 

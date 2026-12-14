@@ -156,13 +156,13 @@ Boundaries are written as `start-end` residue ranges, with `_` joining the segme
 
 ### contrasTED
 
-Only produced when contrasTED is run (see [usage](usage.md#contrasted)). One file per segmentation chunk.
+Only produced when contrasTED is run (see [usage](usage.md#contrasted)). The final results table then gains `contrasted_annotation` (CATH superfamily) and `contrasted_distance`, joined on the domain ID.
 
 <details markdown="1">
 <summary>Output files</summary>
 
 - `contrasted/annotations/`
-  - `<file_id>_<chunk>_annotations.tsv`: the nearest CATH S95 domain's superfamily for each chopped domain, with columns `query_id` (domain), `predicted_annotation` (CATH superfamily) and `distance`.
+  - `<file_id>_<chunk>_annotations.tsv`: one file per segmentation chunk. The nearest CATH S95 domain's superfamily for each chopped domain, with columns `query_id` (domain), `predicted_annotation` (CATH superfamily) and `distance`.
 
 </details>
 

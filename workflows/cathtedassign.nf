@@ -104,6 +104,7 @@ workflow CATHTEDASSIGN {
     //
     // SUBWORKFLOW CONTRASTED: Assign CATH superfamilies to the chopped domains with contrasTED
     //
+    def ch_contrasted = channel.empty()
     // A value given on the command line arrives as a string ("false"), so convert it
     if (!skip_contrasted.toString().toBoolean()) {
         if (!contrasted_head || !contrasted_index) {
@@ -122,6 +123,7 @@ workflow CATHTEDASSIGN {
             channel.value(file(contrasted_head, checkIfExists: true)),
             channel.value(file(contrasted_index, checkIfExists: true))
         )
+        ch_contrasted = CONTRASTED.out.annotations
     }
 
     //
@@ -140,6 +142,7 @@ workflow CATHTEDASSIGN {
         PREPARE_INPUT.out.uniprot,
         FOLDSEEK.out.results,
         PREPARE_INPUT.out.resmaps,
+        ch_contrasted
     )
 
     //
