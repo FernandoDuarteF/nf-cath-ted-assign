@@ -1,7 +1,6 @@
 include { TRANSFORMCONSENSUS  } from '../../../modules/local/transformconsensus/main'
 include { COLLECTRESULTS      } from '../../../modules/local/collectresults/main'
 include { COLLECTRESULTSFINAL } from '../../../modules/local/collectresultsfinal/main'
-include { BENCHMARK           } from '../../../modules/local/benchmark/main'
 include { RESTOREFINALRESULTS } from '../../../modules/local/restorefinalresults/main'
 
 workflow FINAL_ASSEMBLY {
@@ -194,8 +193,9 @@ workflow FINAL_ASSEMBLY {
     )
 
     emit:
-    transformed_consensus = TRANSFORMCONSENSUS.out.tsv     // channel: [ val(meta), path(tsv) ], consensus with md5 and STRIDE counts
-    domain_assignments    = COLLECTRESULTS.out.summary     // channel: [ val(meta), path(tsv) ], combined chainsaw/merizo/unidoc choppings
-    final_results         = COLLECTRESULTSFINAL.out.tsv    // channel: [ val(meta), path(tsv) ], final per-domain results table
+    transformed_consensus  = TRANSFORMCONSENSUS.out.tsv     // channel: [ val(meta), path(tsv) ], consensus with md5 and STRIDE counts
+    domain_assignments     = COLLECTRESULTS.out.summary     // channel: [ val(meta), path(tsv) ], combined chainsaw/merizo/unidoc choppings
+    final_results          = COLLECTRESULTSFINAL.out.tsv    // channel: [ val(meta), path(tsv) ], final per-domain results table
+    restored_final_results = RESTOREFINALRESULTS.out.restored_final_results // channel: [ val(meta), path(tsv) ], final table with original PDB numbering (only when experimental structures are present)
 
 }
