@@ -17,6 +17,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
   - UniDoc - Domain parsing from inter-residue distance matrix
 
   The three predictions are then combined into a consensus, which keeps domains that at least two of the three methods agree on.
+
 - [Post-TED processing](#post-ted-processing) - Chop protein structures into domains based on the consensus boundaries, and calculate an MD5 hash for each chopped domain
 - [Structure analysis](#structure-analysis) - Analyse each chopped domain:
   - STRIDE - Secondary structure
@@ -25,6 +26,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
   - pLDDT - Average per-residue model confidence of each domain (from 0 to 100, higher is more confident; predicted structures only)
 - [Foldseek](#foldseek) - Search each domain against CATH to assign a superfamily
 - [Final assembly](#final-assembly) - Parse results and collect them in summary tables
+- [contrasTED](#contrasted) - Assign a CATH superfamily to each chopped domain (when run without `--skip_contrasted`)
 - [MultiQC](#multiqc) - Aggregate report describing results and QC from the whole pipeline
 - [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
 
@@ -149,6 +151,18 @@ Boundaries are written as `start-end` residue ranges, with `_` joining the segme
   - `all_final_results.tsv`: final per-domain table, combining the consensus with globularity, pLDDT, domain quality, UniProt and Foldseek results. Experimental structures use the renumbered coordinates in the `chopping` column.
 - `restorefinalresults/` (only when the run includes experimental structures)
   - `all.restored_final_results.tsv`: the final table with the `chopping` column of experimental structures converted back to the original residue numbering for experimental structures. Predicted structures are unchanged. Use this table instead of `all_final_results.tsv` when the run includes experimental structures.
+
+</details>
+
+### contrasTED
+
+Only produced when contrasTED is run (see [usage](usage.md#contrasted)). One file per segmentation chunk.
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `contrasted/annotations/`
+  - `<file_id>_<chunk>_annotations.tsv`: the nearest CATH S95 domain's superfamily for each chopped domain, with columns `query_id` (domain), `predicted_annotation` (CATH superfamily) and `distance`.
 
 </details>
 
