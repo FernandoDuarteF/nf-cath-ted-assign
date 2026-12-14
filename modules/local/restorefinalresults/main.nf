@@ -21,11 +21,19 @@ process RESTOREFINALRESULTS {
     def args = task.ext.args ?: ''
     def prefix = task.ext.prefix ?: "${meta.id}"
     """
+    # Each zip holds flat <pdb_id>_resmap.tsv files; extract them all into one directory
+    mkdir -p resmaps
+    for zip in ${resmaps}; do
+        python3 -m zipfile -e "\$zip" resmaps/
+    done
+
     restore_final_results.py \\
         $args \\
         --final_results $final_results \\
-        --resmap_dir . \\
+        --resmap_dir resmaps \\
         --output ${prefix}.restored_final_results.tsv
+
+    rm -rf resmaps
     """
 
     stub:
