@@ -21,10 +21,10 @@ afdb_shard_2,/path/to/afdb_shard_2.zip,predicted
 pdb_entries,/path/to/pdb_entries.zip,experimental
 ```
 
-| Column           | Description                                                                                                                                                                                                                                         |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `file_id`        | Unique name for the archive. Cannot contain spaces.                                                                                                                                                                                                 |
-| `zip_file`       | Path or URL to a ZIP archive with extension `.zip`. Each structure must be a `<id>.pdb` file at the top level of the archive; the file name (without `.pdb`) is used as the structure ID.                                                           |
+| Column           | Description                                                                                                                                                                                     |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `file_id`        | Unique name for the archive. Cannot contain spaces.                                                                                                                                             |
+| `zip_file`       | Path or URL to a ZIP archive with extension `.zip`. Each structure must be a `<id>.pdb` file at the top level of the archive; the file name (without `.pdb`) is used as the structure ID.       |
 | `structure_type` | Optional. `predicted` (default) for predicted models such as AlphaFold DB, or `experimental` for experimentally determined structures. See [Experimental structures](#experimental-structures). |
 
 Each structure must be a single model with a single protein chain. Structures that fail these checks, or whose length is outside `--min_chain_residues` and `--max_chain_residues`, are skipped and reported in `prepare_input/filter/` (see the [output documentation](output.md)).

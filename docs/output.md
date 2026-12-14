@@ -17,6 +17,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
   - UniDoc - Domain parsing from inter-residue distance matrix
 
   The three predictions are then combined into a consensus, which keeps domains that at least two of the three methods agree on.
+
 - [Post-TED processing](#post-ted-processing) - Chop protein structures into domains based on the consensus boundaries, and calculate an MD5 hash for each chopped domain
 - [Structure analysis](#structure-analysis) - Analyse each chopped domain:
   - STRIDE - Secondary structure
