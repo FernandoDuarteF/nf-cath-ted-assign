@@ -1,7 +1,7 @@
-include { TRANSFORMCONSENSUS } from '../../../modules/local/transformconsensus/main'
-include { COLLECTRESULTS } from '../../../modules/local/collectresults/main'
+include { TRANSFORMCONSENSUS  } from '../../../modules/local/transformconsensus/main'
+include { COLLECTRESULTS      } from '../../../modules/local/collectresults/main'
 include { COLLECTRESULTSFINAL } from '../../../modules/local/collectresultsfinal/main'
-include { BENCHMARK } from '../../../modules/local/benchmark/main'
+include { RESTOREFINALRESULTS } from '../../../modules/local/restorefinalresults/main'
 
 workflow FINAL_ASSEMBLY {
 
@@ -17,6 +17,7 @@ workflow FINAL_ASSEMBLY {
     ch_domain_quality
     ch_uniprot
     ch_foldseek
+    ch_resmaps // channel: [ val(meta), path(zip) ], residue maps of experimental chunks (empty if none
     ch_contrasted // channel: [ val(meta), path(tsv) ], contrasTED annotations per chunk (empty when skipped)
 
     main:
@@ -27,7 +28,7 @@ workflow FINAL_ASSEMBLY {
         .collectFile(
             name: 'collected_consensus.tsv',
             sort: { f -> f.name }, // This should keep caching and should make snapshot stable across platforms
-            storeDir: "${params.outdir}/consensus"
+            storeDir: "${params.outdir}/ted/consensus"
         )
         .map { file -> tuple( [id:'all'], file ) }
         .set { ch_consensus_collected }
@@ -51,7 +52,7 @@ workflow FINAL_ASSEMBLY {
             skip: 1,
             sort: { f -> f.name },
             keepHeader: true,
-            storeDir: "${params.outdir}/stride"
+            storeDir: "${params.outdir}/structure_analysis/stride"
         )
         .map { file -> tuple( [id:'all'], file ) }
         .set { ch_stride_collected }
@@ -71,7 +72,7 @@ workflow FINAL_ASSEMBLY {
         .collectFile(
             name: 'collected_chainsaw.tsv',
             sort: { f -> f.name },
-            storeDir: "${params.outdir}/chainsaw"
+            storeDir: "${params.outdir}/ted/chainsaw"
         )
         .map { file -> tuple( [id:'all'], file ) }
         .set { ch_chainsaw_collected }
@@ -81,7 +82,7 @@ workflow FINAL_ASSEMBLY {
         .collectFile(
             name: 'collected_merizo.tsv',
             sort: { f -> f.name },
-            storeDir: "${params.outdir}/merizo"
+            storeDir: "${params.outdir}/ted/merizo"
         )
         .map { file -> tuple( [id:'all'], file ) }
         .set { ch_merizo_collected }
@@ -91,7 +92,7 @@ workflow FINAL_ASSEMBLY {
         .collectFile(
             name: 'collected_unidoc.tsv',
             sort: { f -> f.name },
-            storeDir: "${params.outdir}/unidoc"
+            storeDir: "${params.outdir}/ted/unidoc"
         )
         .map { file -> tuple( [id:'all'], file ) }
         .set { ch_unidoc_collected }
@@ -113,7 +114,7 @@ workflow FINAL_ASSEMBLY {
             sort: { f -> f.name },
             skip: 1,
             keepHeader: true,
-            storeDir: "${params.outdir}/globularity"
+            storeDir: "${params.outdir}/structure_analysis/globularity"
         )
         .map { file -> tuple( [id:'all'], file ) }
         .set { ch_globularity_collected }
@@ -124,7 +125,7 @@ workflow FINAL_ASSEMBLY {
         .collectFile(
             name: 'collected_plddt_with_md5.tsv',
             sort: { f -> f.name },
-            storeDir: "${params.outdir}/plddt"
+            storeDir: "${params.outdir}/structure_analysis/plddt"
         )
         .map { file -> tuple( [id:'all'], file ) }
         .set { ch_plddt_collected }
@@ -136,7 +137,7 @@ workflow FINAL_ASSEMBLY {
             sort: { f -> f.name },
             skip: 1,
             keepHeader: true,
-            storeDir: "${params.outdir}/domain_quality"
+            storeDir: "${params.outdir}/structure_analysis/domain_quality"
         )
         .map { file -> tuple( [id:'all'], file ) }
         .set { ch_domain_quality_collected }
@@ -191,9 +192,25 @@ workflow FINAL_ASSEMBLY {
         ch_contrasted_collected
     )
 
+    // Collect residue maps for experimental structures to restore final results to original PDB numbering
+    ch_resmaps
+        .map { _meta, resmaps -> resmaps }
+        .collect()
+        .map { zips -> [ zips ] }
+        .set { ch_resmaps_collected }
+
+    //
+    // MODULE: Restore final results to original PDB numbering for experimental structures
+    //
+
+    RESTOREFINALRESULTS (
+        COLLECTRESULTSFINAL.out.tsv.combine( ch_resmaps_collected )
+    )
+
     emit:
-    transformed_consensus = TRANSFORMCONSENSUS.out.tsv     // channel: [ val(meta), path(tsv) ], consensus with md5 and STRIDE counts
-    domain_assignments    = COLLECTRESULTS.out.summary     // channel: [ val(meta), path(tsv) ], combined chainsaw/merizo/unidoc choppings
-    final_results         = COLLECTRESULTSFINAL.out.tsv    // channel: [ val(meta), path(tsv) ], final per-domain results table
+    transformed_consensus  = TRANSFORMCONSENSUS.out.tsv     // channel: [ val(meta), path(tsv) ], consensus with md5 and STRIDE counts
+    domain_assignments     = COLLECTRESULTS.out.summary     // channel: [ val(meta), path(tsv) ], combined chainsaw/merizo/unidoc choppings
+    final_results          = COLLECTRESULTSFINAL.out.tsv    // channel: [ val(meta), path(tsv) ], final per-domain results table
+    restored_final_results = RESTOREFINALRESULTS.out.restored_final_results // channel: [ val(meta), path(tsv) ], final table with original PDB numbering (only when experimental structures are present)
 
 }
