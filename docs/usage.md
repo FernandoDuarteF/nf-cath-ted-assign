@@ -40,6 +40,18 @@ Predicted and experimental archives can be mixed in the same run. Structures mar
 - **No pLDDT:** pLDDT is a confidence score from structure predictors. The pLDDT step is skipped and every domain gets a placeholder score of `100.0000`.
 - **No UniProt lookup:** UniProt proteome and taxonomy information is only retrieved for predicted structures, so these columns are empty for experimental structures.
 
+## contrasTED
+
+contrasTED assigns a CATH superfamily to each chopped domain. It is skipped by default for now. To run it, add `--skip_contrasted false`.
+
+Its projection head and CATH S95 index are downloaded from the contrasTED release [`model-assets-v1`](https://github.com/dmmiller597/contrasted/releases/tag/model-assets-v1). To use local copies instead, give `--contrasted_head /path/to/aa3di_s20_seed40_head.pt` and `--contrasted_index /path/to/cath_s95_index.pt`.
+
+contrasTED also needs the ProstT5 model (about 11 GB). By default it is downloaded from Hugging Face at a pinned revision on each new run. To download it once and reuse it, give the local folder with `--prostt5_model`. The folder must contain `model.safetensors` (a download of the older revision `d7d097d` has only `pytorch_model.bin`):
+
+```bash
+hf download Rostlab/ProstT5 --revision af1c8468b4d20bd4e5ea99babdaab08dc941b791 --local-dir /path/to/ProstT5
+```
+
 ## Running the pipeline
 
 The typical command for running the pipeline is as follows:

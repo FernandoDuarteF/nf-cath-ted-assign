@@ -1,19 +1,22 @@
 process CONTRASTED_ANNOTATE {
     tag "${meta.id}"
-    label 'process_single'
+    // ProstT5 (model.safetensors, 11 GB) needs more memory than process_single
+    label 'process_medium'
 
-    container "quay.io/ecoflowucl/contrasted:1.0.0-7b05148"
+    container "quay.io/ecoflowucl/contrasted:1.0.0-7b05148_1"
 
     input:
-    tuple val(meta), path(md5_file), path(pdbs)  // md5 table (column 1 file name, column 4 sequence) and the chunk's domain PDBs
-    path prostt5                                 // ProstT5 model folder (Rostlab/ProstT5 from Hugging Face), loaded locally
-    path model_path                              // ContrasTED projection head, aa3di_s20_seed40_head.pt (sha256 in registry.json)
-    path index                                   // CATH S95 reference index, cath_s95_index.pt (sha256 in registry.json)
+    tuple val(meta), path(md5_file), path(pdb_tar)  // md5 table (column 1 file name, column 4 sequence) and the chunk's chopped domain PDBs (tar.gz)
+    path(prostt5, stageAs: 'prostt5/*')             // ProstT5 model files (Rostlab/ProstT5 from Hugging Face), loaded locally
+    path model_path                                 // ContrasTED projection head, aa3di_s20_seed40_head.pt (sha256 in registry.json)
+    path index                                      // CATH S95 reference index, cath_s95_index.pt (sha256 in registry.json)
 
     output:
     tuple val(meta), path("annotations/${prefix}_annotations.tsv"), emit: annotations
     // safe.directory: the task runs as the host user, but the checkout in the image is owned by root
     tuple val("${task.process}"), val('contrasted'), eval("git -c safe.directory=/opt/contrasted -C /opt/contrasted rev-parse --short HEAD"), emit: versions_contrasted, topic: versions
+    // Only the Foldseek binary is copied into the image: if it can't start, the version is empty and the stub test fails
+    tuple val("${task.process}"), val('foldseek'), eval("foldseek --help |& sed -n 's/.*Version: //p'"), emit: versions_foldseek, topic: versions
 
     when:
     task.ext.when == null || task.ext.when
@@ -36,17 +39,17 @@ process CONTRASTED_ANNOTATE {
     contrasted-embed \\
         input=${prefix}.fasta \\
         output_dir=${prefix}_aa \\
-        model_name=\$PWD/${prostt5} \\
+        model_name=\$PWD/prostt5 \\
         local_files_only=true
 
-    # 3Di from the PDBs with Foldseek (on PATH in the container), concatenated to AA∥3Di (2048-d)
+    # 3Di from the domain PDBs with Foldseek (on PATH in the container), concatenated to AA∥3Di (2048-d)
     mkdir -p ${prefix}_pdbs
-    cp -L ${pdbs} ${prefix}_pdbs/
+    tar -xzf ${pdb_tar} -C ${prefix}_pdbs
     contrasted-build-concat-store \\
         --aa-store ${prefix}_aa \\
         --pdb-dir ${prefix}_pdbs \\
         --output-dir ${prefix}_aa3di \\
-        --model-name \$PWD/${prostt5}
+        --model-name \$PWD/prostt5
 
     contrasted-annotate \\
         input=${prefix}.fasta \\
