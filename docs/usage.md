@@ -139,6 +139,11 @@ If `-profile` is not specified, the pipeline will run locally and expect all sof
 - `test`
   - A profile with a complete configuration for automated testing
   - Includes links to test data so needs no other parameters
+  - Part of nf-test. Run with `nf-test test --tag pipeline -profile +docker/+conda/+singulairty`
+- `test_154`
+  - A profile with a complete configuration for automated testing
+  - Inlcude links to 154 benchmark test data
+  - Part of nf-test. Run with `nf-test test --tag pipeline_154_benchmark -profile +docker/+conda/+singulairty`
 - `docker`
   - A generic configuration profile to be used with [Docker](https://docker.com/)
 - `singularity`
