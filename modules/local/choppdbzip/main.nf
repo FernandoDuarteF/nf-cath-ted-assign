@@ -4,8 +4,8 @@ process CHOPPDBZIP {
 
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/24/24543d5cbb694fc2d7fdeef17c3ec6e892660085d0b48acca653a26337b507bc/data'
-        : 'community.wave.seqera.io/library/python_pdb-tools:73f0210ed7bb8b99'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/e6/e6acc28407599731da3e16a0ba200dd96a7fd8578ece03f4365af5198ba9809b/data'
+        : 'community.wave.seqera.io/library/python_pdb-tools:fac2e6baaa0ada67'}"
 
     input:
 
