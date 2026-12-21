@@ -152,6 +152,7 @@ workflow FINAL_ASSEMBLY {
             storeDir: "${params.outdir}/uniprot"
         )
         .map { file -> tuple( [id:'all'], file ) }
+        .ifEmpty( [ [id:'all'], [] ] ) // if only experimental structures are present, there will be no uniprot annotations
         .set { ch_uniprot_collected }
 
     ch_foldseek
