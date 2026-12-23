@@ -100,6 +100,10 @@ def run(transform_path, globularity_path, plddt_path, quality_path, foldseek_pat
         tax_df = pd.read_csv(taxonomy_path, sep='\t', dtype=str)
         tax_df = tax_df.rename(columns={'accession': 'chain_core_id'})
         merged = merged.merge(tax_df, on='chain_core_id', how='left')
+    else:
+        # No taxonomy when only experimental structures are present: keep the columns, empty
+        for col in ('proteome_id', 'tax_common_name', 'tax_scientific_name', 'tax_lineage'):
+            merged[col] = pd.NA
 
     # Merge contrasTED assignments if provided: query_id is the domain ID, as for Foldseek
     if contrasted_path:
