@@ -12,7 +12,7 @@ process COLLECTRESULTSFINAL {
     tuple val(meta2), path(globularity)
     tuple val(meta3), path(plddt)
     tuple val(meta4), path(domain_quality)
-    tuple val(meta5), path(taxonomy)
+    tuple val(meta5), path(taxonomy) // uniprot
     tuple val(meta6), path(foldseek)
     tuple val(meta7), path(contrasted) // optional: [ [:], [] ] when contrasTED is skipped
 
@@ -30,6 +30,7 @@ process COLLECTRESULTSFINAL {
     def args = task.ext.args ?: ''
     def prefix = task.ext.prefix ?: "${meta.id}"
     def contrasted_arg = contrasted ? "-c ${contrasted}" : ''
+    def uniprot_arg = taxonomy ? "-x ${taxonomy}" : ''
     """
     combine_results_final.py \\
         $args \\
@@ -37,7 +38,7 @@ process COLLECTRESULTSFINAL {
         -g $globularity \\
         -p $plddt \\
         -q $domain_quality \\
-        -x $taxonomy \\
+        $uniprot_arg \\
         -f $foldseek \\
         $contrasted_arg \\
         -o ${prefix}_final_results.tsv
